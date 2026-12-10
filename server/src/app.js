@@ -70,7 +70,7 @@ app.use(async (req, res, next) => {
 app.get('/', (req, res) => {
   res.status(200).json({
     success: true,
-    message: 'SmartPark API is online',
+    message: 'Vehicle Parking Management System API is online',
     environment: process.env.NODE_ENV || 'development',
     version: '1.0.0'
   });

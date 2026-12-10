@@ -1,12 +1,12 @@
 {
-  "executedAt": "2026-12-09T16:57:29.871Z",
+  "executedAt": "2026-12-10T15:14:50.639Z",
   "command": "npm test",
   "runner": "node --test (Node.js v24 built-in test runner)",
   "databaseMode": "mongodb-memory-server (offline seeded)",
   "totalAutomated": 34,
   "passed": 34,
   "failed": 0,
-  "durationMs": 7539,
+  "durationMs": 6501,
   "byCategory": {
     "Unit": {
       "total": 12,
@@ -27,154 +27,154 @@
       "category": "Integration",
       "title": "Health, root API endpoints and 404 unknown route handler respond properly",
       "status": "PASS",
-      "durationMs": 1169
+      "durationMs": 1237
     },
     {
       "id": "IT-02",
       "category": "Integration",
       "title": "Register validates inputs, blocks role escalation, and rejects duplicate email",
       "status": "PASS",
-      "durationMs": 189
+      "durationMs": 219
     },
     {
       "id": "IT-03",
       "category": "Integration",
       "title": "Login issues valid JWT and /api/auth/me blocks unauthenticated or invalid tokens",
       "status": "PASS",
-      "durationMs": 136
+      "durationMs": 123
     },
     {
       "id": "IT-04",
       "category": "Integration",
       "title": "Profile update and password change verify currentPassword",
       "status": "PASS",
-      "durationMs": 325
+      "durationMs": 298
     },
     {
       "id": "IT-05",
       "category": "Integration",
       "title": "GET /api/lots returns enriched lots with availableSlotsCount, slotTypes, and search filter",
       "status": "PASS",
-      "durationMs": 40
+      "durationMs": 43
     },
     {
       "id": "IT-06",
       "category": "Integration",
       "title": "GET /api/lots/:id/slots returns accurate free, booked, and maintenance breakdown",
       "status": "PASS",
-      "durationMs": 23
+      "durationMs": 49
     },
     {
       "id": "IT-07",
       "category": "Integration",
       "title": "Admin lot CRUD succeeds for admin and rejects non-admin with 403",
       "status": "PASS",
-      "durationMs": 91
+      "durationMs": 44
     },
     {
       "id": "IT-08",
       "category": "Integration",
       "title": "Toggle slot maintenance updates slot state cleanly",
       "status": "PASS",
-      "durationMs": 59
+      "durationMs": 41
     },
     {
       "id": "IT-09",
       "category": "Integration",
       "title": "Booking creation rejects past start, invalid range, duration >12h, and invalid plate",
       "status": "PASS",
-      "durationMs": 72
+      "durationMs": 67
     },
     {
       "id": "IT-10",
       "category": "Integration",
       "title": "Booking creation rejects midnight-crossing outside operating hours and maintenance slots",
       "status": "PASS",
-      "durationMs": 51
+      "durationMs": 34
     },
     {
       "id": "IT-11",
       "category": "Integration",
-      "title": "Valid booking calculates fare cleanly and emits ticketCode SPK-XXXXXX",
+      "title": "Valid booking calculates fare cleanly and emits ticketCode VPMS-XXXXXX",
       "status": "PASS",
-      "durationMs": 62
+      "durationMs": 50
     },
     {
       "id": "IT-12",
       "category": "Integration",
       "title": "Cancel booking enforces owner-only permission and rejects duplicate cancel",
       "status": "PASS",
-      "durationMs": 28
+      "durationMs": 40
     },
     {
       "id": "IT-13",
       "category": "Integration",
       "title": "Admin stats and all-bookings endpoints work for admin and return 403 for drivers",
       "status": "PASS",
-      "durationMs": 49
+      "durationMs": 70
     },
     {
       "id": "IT-14",
       "category": "Integration",
       "title": "Security middleware sets Helmet headers and sanitizes NoSQL injection operators",
       "status": "PASS",
-      "durationMs": 9
+      "durationMs": 23
     },
     {
       "id": "ST-01",
       "category": "System",
       "title": "Seeded database integrity covers 4 users, 4 Bengaluru lots, 130 slots, and 15 bookings",
       "status": "PASS",
-      "durationMs": 1500
+      "durationMs": 1205
     },
     {
       "id": "ST-02",
       "category": "System",
       "title": "Complete driver lifecycle updates slot occupancy on book and releases on cancel",
       "status": "PASS",
-      "durationMs": 192
+      "durationMs": 147
     },
     {
       "id": "ST-03",
       "category": "System",
       "title": "Concurrent Promise.all booking race awards exactly 1 reservation and rejects others with 409",
       "status": "PASS",
-      "durationMs": 211
+      "durationMs": 152
     },
     {
       "id": "ST-04",
       "category": "System",
       "title": "Admin maintenance override blocks driver booking until slot is restored",
       "status": "PASS",
-      "durationMs": 112
+      "durationMs": 90
     },
     {
       "id": "ST-05",
       "category": "System",
       "title": "Admin creates facility, edits hourly tariff, driver books slot, and admin cascades deletion",
       "status": "PASS",
-      "durationMs": 97
+      "durationMs": 105
     },
     {
       "id": "ST-06",
       "category": "System",
       "title": "Lazy serverless completion transitions expired confirmed bookings without background cron",
       "status": "PASS",
-      "durationMs": 36
+      "durationMs": 40
     },
     {
       "id": "ST-07",
       "category": "System",
       "title": "Admin stats revenueToday, totalBookings, and pagination reflect live reservations accurately",
       "status": "PASS",
-      "durationMs": 167
+      "durationMs": 130
     },
     {
       "id": "ST-08",
       "category": "System",
       "title": "JSON snapshot export and restore preserves collection counts and password hashes",
       "status": "PASS",
-      "durationMs": 182
+      "durationMs": 113
     },
     {
       "id": "UT-01",
@@ -221,7 +221,7 @@
     {
       "id": "UT-07",
       "category": "Unit",
-      "title": "generateTicketCode generates SPK- prefixed uppercase alphanumeric codes",
+      "title": "generateTicketCode generates VPMS- prefixed uppercase alphanumeric codes",
       "status": "PASS",
       "durationMs": 0
     },
@@ -237,7 +237,7 @@
       "category": "Unit",
       "title": "Booking model toJSON derives completed status lazily when endTime has elapsed",
       "status": "PASS",
-      "durationMs": 2
+      "durationMs": 1
     },
     {
       "id": "UT-10",

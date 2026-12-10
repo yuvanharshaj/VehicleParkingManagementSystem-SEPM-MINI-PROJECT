@@ -27,7 +27,7 @@
   </style>
 
   <rect class="bg" width="960" height="440" rx="12"/>
-  <text x="32" y="38" class="title">Fig 3.1: Incremental Software Process Model (Selected for SmartPark)</text>
+  <text x="32" y="38" class="title">Fig 3.1: Incremental Software Process Model</text>
   <text x="32" y="56" class="subtitle">Sequential Core Foundation Followed by Overlapping Functional Increments Built on Tested Baselines</text>
 
   <!-- Phase 0 -->

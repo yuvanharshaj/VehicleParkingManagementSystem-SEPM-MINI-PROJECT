@@ -40,13 +40,16 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           
           {/* Logo & Brand */}
-          <Link to="/" className="flex items-center gap-2.5 group">
+          <Link to="/" className="flex items-center gap-2.5 group flex-shrink-0">
             <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
               <Car className="w-6 h-6" />
             </div>
-            <div>
-              <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
-                Smart<span className="text-indigo-600 dark:text-indigo-400">Park</span>
+            <div className="flex flex-col leading-none">
+              <span className="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
+                Vehicle Parking
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 whitespace-nowrap mt-0.5">
+                Management System
               </span>
             </div>
           </Link>

@@ -3,8 +3,13 @@ const errorHandler = (err, req, res, next) => {
   let error = { ...err };
   error.message = err.message;
 
-  // Log error for developers
-  console.error(err);
+  // Log error cleanly for developers
+  console.error(err.message || err);
+
+  // Malformed JSON payload from express.json body parser
+  if (err.type === 'entity.parse.failed' || (err instanceof SyntaxError && err.status === 400)) {
+    return res.status(400).json({ success: false, message: 'Invalid JSON request body' });
+  }
 
   // Mongoose bad ObjectId (CastError)
   if (err.name === 'CastError') {
@@ -36,9 +41,15 @@ const errorHandler = (err, req, res, next) => {
     return res.status(401).json({ success: false, message: 'Authentication token has expired.' });
   }
 
-  res.status(error.statusCode || 500).json({
+  const statusCode = error.statusCode || err.status || 500;
+  const safeMessage =
+    statusCode >= 500 && process.env.NODE_ENV === 'production'
+      ? 'Internal Server Error'
+      : error.message || 'Server Error';
+
+  res.status(statusCode).json({
     success: false,
-    message: error.message || 'Server Error'
+    message: safeMessage
   });
 };
 

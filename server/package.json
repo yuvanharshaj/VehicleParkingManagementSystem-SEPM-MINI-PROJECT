@@ -1,7 +1,7 @@
 {
-  "name": "smartpark-server",
+  "name": "vpms-server",
   "version": "1.0.0",
-  "description": "SmartPark Backend API - Smart Parking Reservation and Management System",
+  "description": "Vehicle Parking Management System REST API Server",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/index.js",
@@ -17,7 +17,7 @@
     "parking",
     "express",
     "mongodb",
-    "smartpark"
+    "vpms"
   ],
   "author": "",
   "license": "ISC",
@@ -31,11 +31,9 @@
     "express-validator": "^7.2.1",
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.9.5",
-    "node-cron": "^3.0.3"
+    "mongoose": "^9.13.4"
   },
   "devDependencies": {
-    "mongodb-memory-server": "^10.1.3"
+    "mongodb-memory-server": "^12.0.0"
   }
 }
-

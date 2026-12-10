@@ -1,13 +1,13 @@
-# SmartPark — Vercel & MongoDB Atlas Deployment Guide
+# Vehicle Parking Management System — Vercel & MongoDB Atlas Deployment Guide
 
-Deploy SmartPark to production in minutes as two decoupled Vercel projects (Serverless API + React SPA) backed by a managed MongoDB Atlas database.
+Deploy Vehicle Parking Management System to production in minutes as two decoupled Vercel projects (Serverless API + React SPA) backed by a managed MongoDB Atlas database.
 
 ---
 
 ## 7-Step Production Deployment Guide
 
 ### 1. Two Vercel Projects Setup
-Deploy both frontend and backend from the same GitHub repository ([https://github.com/yuvanharshaj/FSD-PROJECT](https://github.com/yuvanharshaj/FSD-PROJECT)):
+Deploy both frontend and backend from the same GitHub repository ([https://github.com/yuvanharshaj/VehicleParkingManagementSystem-SEPM-MINI-PROJECT](https://github.com/yuvanharshaj/VehicleParkingManagementSystem-SEPM-MINI-PROJECT)):
 - **Backend API Project**: Set **Root Directory** to `server`.
 - **Frontend Client Project**: Set **Root Directory** to `client`.
 
@@ -16,11 +16,11 @@ Deploy both frontend and backend from the same GitHub repository ([https://githu
 ### 2. Create MongoDB Atlas Database Cluster
 Vercel is a serverless application platform and cannot host a persistent database.
 1. Sign in to [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) and create a **Free M0 Sandbox Cluster**.
-2. Under **Database Access**, create a database user (e.g. `smartpark_admin`) with a secure password.
+2. Under **Database Access**, create a database user (e.g. `vpms_admin`) with a secure password.
 3. Under **Network Access**, click **Add IP Address** and choose **Allow Access from Anywhere (`0.0.0.0/0`)**. This is required because Vercel's serverless IP addresses rotate dynamically across regions.
 4. Click **Connect** > **Drivers** > copy your connection URI string:
    ```
-   mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/smartpark?retryWrites=true&w=majority
+   mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/vpms?retryWrites=true&w=majority
    ```
 
 ---
@@ -29,7 +29,7 @@ Vercel is a serverless application platform and cannot host a persistent databas
 Populate the 4 Bengaluru parking hubs, 130 slots, demo users, and bookings to your live Atlas cluster before running the frontend:
 ```bash
 # In your local terminal, set your Atlas connection string and run seed
-MONGO_URI="mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/smartpark?retryWrites=true&w=majority" npm run seed
+MONGO_URI="mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/vpms?retryWrites=true&w=majority" npm run seed
 ```
 
 ---
@@ -40,8 +40,8 @@ In your Vercel Dashboard for the **Server Project** (`Root Directory: server`), 
 | Variable | Value | Description |
 | :--- | :--- | :--- |
 | `MONGO_URI` | `mongodb+srv://...` | Your MongoDB Atlas connection URI |
-| `JWT_SECRET` | `super_secure_jwt_secret_smartpark_2026` | Secret key for JWT signing |
-| `CLIENT_URL` | `https://smartpark-client.vercel.app` | The client's live Vercel URL (whitelist for CORS) |
+| `JWT_SECRET` | `super_secure_jwt_secret_vpms_2026` | Secret key for JWT signing |
+| `CLIENT_URL` | `https://vpms-client.vercel.app` | The client's live Vercel URL (whitelist for CORS) |
 | `NODE_ENV` | `production` | Enables strict production error handling & disables local memory server |
 
 ---
@@ -51,16 +51,16 @@ In your Vercel Dashboard for the **Client Project** (`Root Directory: client`), 
 
 | Variable | Value | Description |
 | :--- | :--- | :--- |
-| `VITE_API_URL` | `https://smartpark-server.vercel.app/api` | Server project live URL with `/api` path |
+| `VITE_API_URL` | `https://vpms-server.vercel.app/api` | Server project live URL with `/api` path |
 
 ---
 
 ### 6. Deployment Order
 1. **Deploy the Server Project first** on Vercel.
-2. Once deployed, copy its assigned production URL (e.g. `https://smartpark-server.vercel.app`).
-3. Paste `https://smartpark-server.vercel.app/api` into the client project's `VITE_API_URL` environment variable.
+2. Once deployed, copy its assigned production URL (e.g. `https://vpms-server.vercel.app`).
+3. Paste `https://vpms-server.vercel.app/api` into the client project's `VITE_API_URL` environment variable.
 4. **Deploy the Client Project** on Vercel.
-5. Once the client deploys, copy its assigned URL (e.g. `https://smartpark-client.vercel.app`), paste it into the server project's `CLIENT_URL` variable, and trigger a quick redeploy on the server so CORS whitelist is active.
+5. Once the client deploys, copy its assigned URL (e.g. `https://vpms-client.vercel.app`), paste it into the server project's `CLIENT_URL` variable, and trigger a quick redeploy on the server so CORS whitelist is active.
 
 ---
 

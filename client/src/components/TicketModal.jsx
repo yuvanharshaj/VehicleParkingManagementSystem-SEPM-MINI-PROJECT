@@ -41,7 +41,7 @@ export default function TicketModal({ isOpen, onClose, booking, user = null }) {
         <div className="bg-indigo-50 dark:bg-indigo-950/40 p-4 rounded-2xl border border-indigo-100 dark:border-indigo-900/50">
           <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest mb-1">
             <Ticket className="w-4 h-4" />
-            <span>SmartPark Entry Pass</span>
+            <span>Vehicle Parking Entry Pass</span>
           </div>
           <h2 className="text-xl font-black text-slate-900 dark:text-white">
             {lotName}

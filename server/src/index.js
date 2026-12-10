@@ -12,7 +12,7 @@ const startServer = async () => {
 
     const server = app.listen(PORT, () => {
       console.log(`=========================================`);
-      console.log(` SmartPark Server listening on port ${PORT}`);
+      console.log(` Vehicle Parking Management System Server listening on port ${PORT}`);
       console.log(` Mode: ${isLocalMemory ? 'Local Offline (In-Memory Auto-Seeded)' : (process.env.NODE_ENV || 'development')}`);
       console.log(` URL: http://localhost:${PORT}`);
       console.log(`=========================================`);

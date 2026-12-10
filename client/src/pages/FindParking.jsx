@@ -39,12 +39,14 @@ export default function FindParking() {
   const [loading, setLoading] = useState(true);
   const [viewMode, setViewMode] = useState('list'); // 'list' or 'map'
   const [searchQuery, setSearchQuery] = useState(initialCity);
-  const [maxPrice, setMaxPrice] = useState(100);
+  const [maxPrice, setMaxPrice] = useState(200);
   const [slotType, setSlotType] = useState('all'); // 'all', 'car', 'bike', 'ev', 'accessible'
   const [onlyAvailable, setOnlyAvailable] = useState(false);
 
+  const sliderMax = Math.max(200, ...lots.map((l) => Number(l.pricePerHour) || 0));
+
   useEffect(() => {
-    document.title = 'Find Parking in Bengaluru — SmartPark';
+    document.title = 'Find Parking in Bengaluru — Vehicle Parking Management System';
   }, []);
 
   // Fetch parking lots from backend API
@@ -52,7 +54,10 @@ export default function FindParking() {
     setLoading(true);
     try {
       const res = await api.get('/lots');
-      setLots(res.data.lots);
+      const loadedLots = res.data.lots || [];
+      setLots(loadedLots);
+      const highestRate = Math.max(200, ...loadedLots.map((l) => Number(l.pricePerHour) || 0));
+      setMaxPrice((prev) => (prev < highestRate ? highestRate : prev));
     } catch (err) {
       console.error('Error fetching parking lots:', err);
     } finally {
@@ -151,7 +156,7 @@ export default function FindParking() {
             <input
               type="range"
               min="20"
-              max="100"
+              max={sliderMax}
               step="5"
               value={maxPrice}
               onChange={(e) => setMaxPrice(Number(e.target.value))}

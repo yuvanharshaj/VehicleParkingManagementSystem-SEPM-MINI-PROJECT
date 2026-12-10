@@ -1,5 +1,5 @@
 # ==========================================
-# Multi-Stage Dockerfile for SmartPark System
+# Multi-Stage Dockerfile for Vehicle Parking Management System System
 # ==========================================
 
 # Stage 1: Build Frontend Client

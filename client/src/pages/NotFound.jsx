@@ -5,7 +5,7 @@ import { AlertCircle, ArrowLeft, Home } from 'lucide-react';
 // Friendly 404 error page displayed when an unknown route is accessed
 export default function NotFound() {
   useEffect(() => {
-    document.title = '404 Page Not Found — SmartPark';
+    document.title = '404 Page Not Found — Vehicle Parking Management System';
   }, []);
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4 py-16 text-center">

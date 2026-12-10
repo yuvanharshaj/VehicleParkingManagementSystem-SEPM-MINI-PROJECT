@@ -1,4 +1,4 @@
-# Software Requirements Specification & Traceability (SmartPark — 24CS51)
+# Software Requirements Specification & Traceability (Vehicle Parking Management System — 24CS51)
 
 All requirements below were extracted from the implemented routes, models, UI views, and executed test cases.
 

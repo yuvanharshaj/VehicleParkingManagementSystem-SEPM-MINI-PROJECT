@@ -1,9 +1,11 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { getJwtSecret } = require('../config/jwt');
+const { PASSWORD_REGEX } = require('../middleware/validators');
 
 // Generate JWT token with user id payload
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET || 'supersecret_smartpark_jwt_key_2026', {
+  return jwt.sign({ id }, getJwtSecret(), {
     expiresIn: process.env.JWT_EXPIRES_IN || '7d'
   });
 };
@@ -135,10 +137,10 @@ const changePassword = async (req, res, next) => {
       });
     }
 
-    if (newPassword.length < 6) {
+    if (!PASSWORD_REGEX.test(String(newPassword))) {
       return res.status(400).json({
         success: false,
-        message: 'New password must be at least 6 characters.'
+        message: 'Use at least 8 characters with a letter and a number'
       });
     }
 

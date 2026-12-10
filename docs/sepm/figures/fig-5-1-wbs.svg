@@ -28,11 +28,11 @@
 
   <rect class="bg" width="1000" height="500" rx="12"/>
   <text x="32" y="38" class="title">Fig 5.1: Work Breakdown Structure (WBS) Hierarchy</text>
-  <text x="32" y="56" class="subtitle">1.0 Vehicle Parking Management System (SmartPark — Course 24CS51)</text>
+  <text x="32" y="56" class="subtitle">1.0 Vehicle Parking Management System (Course 24CS51)</text>
 
   <!-- Root -->
   <rect x="350" y="76" width="300" height="44" class="box" fill="#4f46e5" stroke="#3730a3"/>
-  <text x="500" y="103" text-anchor="middle" class="h1" style="fill:#ffffff">1.0 SmartPark System (VPMS)</text>
+  <text x="500" y="103" text-anchor="middle" class="h1" style="fill:#ffffff">1.0 Vehicle Parking System</text>
 
   <!-- Horizontal Connector bar -->
   <line x1="500" y1="120" x2="500" y2="144" class="edge"/>

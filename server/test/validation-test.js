@@ -5,7 +5,7 @@ const { disconnectDB } = require('../src/config/db');
 // Automated validation and hardening verification suite
 async function runValidationTests() {
   console.log('==============================================');
-  console.log(' Starting SmartPark Strict Validation Tests   ');
+  console.log(' Starting VPMS Strict Validation Tests   ');
   console.log('==============================================\n');
 
   const server = http.createServer(app);
@@ -127,7 +127,7 @@ async function runValidationTests() {
     // 8. Admin Login to test lot validation
     const adminLogin = await makeRequest('/api/auth/login', {
       method: 'POST',
-      body: { email: 'admin@smartpark.com', password: 'Admin@123' }
+      body: { email: 'admin@vpms.in', password: 'Admin@123' }
     });
     assert(adminLogin.status === 200 && adminLogin.data.token, 'Admin login succeeded');
     const adminToken = adminLogin.data.token;

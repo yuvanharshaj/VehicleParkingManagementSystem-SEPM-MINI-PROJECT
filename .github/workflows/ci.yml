@@ -1,4 +1,4 @@
-name: SmartPark CI/CD Pipeline
+name: Vehicle Parking Management System CI/CD Pipeline
 
 on:
   push:

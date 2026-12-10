@@ -45,7 +45,7 @@ const TABS = [
 // Reusable status badge helper
 function StatusBadge({ status }) {
   const norm = String(status || '').toUpperCase();
-  if (norm === 'PASS' || norm === 'MITIGATED' || norm === 'VERIFIED' || norm === 'COMPLETED') {
+  if (norm === 'PASS' || norm === 'MITIGATED' || norm === 'VERIFIED' || norm === 'COMPLETED' || norm.startsWith('DONE')) {
     return (
       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 whitespace-nowrap">
         <CheckCircle2 className="w-3 h-3" />
@@ -84,7 +84,7 @@ export default function ProjectManagement() {
   const [testSearch, setTestSearch] = useState('');
 
   useEffect(() => {
-    document.title = 'Project Management (24CS51) — SmartPark';
+    document.title = 'Project Management (24CS51) — Vehicle Parking Management System';
   }, []);
 
   const meta = sepmData.meta || {};
@@ -155,28 +155,28 @@ export default function ProjectManagement() {
               {meta.title}
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Product: <strong className="text-slate-800 dark:text-slate-200">{meta.productName}</strong> • Process Model:{' '}
-              <strong className="text-indigo-600 dark:text-indigo-400">{sepmData.processModel?.selected}</strong> • Read-only metrics generated directly from repository evidence (<code className="text-[11px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">docs/sepm/sepm-data.json</code>).
+              System: <strong className="text-slate-800 dark:text-slate-200">{meta.productName}</strong> • Process Model:{' '}
+              <strong className="text-indigo-600 dark:text-indigo-400">{sepmData.processModel?.selected}</strong> • Read-only metrics generated from repository &amp; report evidence (<code className="text-[11px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">docs/sepm/sepm-data.json</code>).
             </p>
           </div>
 
           {/* Quick Verified Summary Pills */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-            <div className="px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center flex-shrink-0">
+            <div className="px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 whitespace-nowrap">
               <span className="text-[10px] uppercase font-bold text-slate-400 block">Source Size</span>
               <span className="text-base font-black text-indigo-600 dark:text-indigo-400">{liveCocomo.kloc.toFixed(3)} KLOC</span>
             </div>
-            <div className="px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div className="px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 whitespace-nowrap">
               <span className="text-[10px] uppercase font-bold text-slate-400 block">Tests Passed</span>
               <span className="text-base font-black text-emerald-600 dark:text-emerald-400">
                 {testSummary.passed ?? 0}/{testSummary.totalAutomated ?? 0}
               </span>
             </div>
-            <div className="px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div className="px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 whitespace-nowrap">
               <span className="text-[10px] uppercase font-bold text-slate-400 block">Git Commits</span>
               <span className="text-base font-black text-slate-900 dark:text-white">{sepmData.scm?.totalCommits ?? 0}</span>
             </div>
-            <div className="px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div className="px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 whitespace-nowrap">
               <span className="text-[10px] uppercase font-bold text-slate-400 block">Increments</span>
               <span className="text-base font-black text-slate-900 dark:text-white">{(sepmData.increments || []).length}</span>
             </div>
@@ -266,38 +266,70 @@ export default function ProjectManagement() {
             </div>
           </div>
 
-          {/* Team Members & Assigned Roles Table */}
+          {/* Table 1.1: System Modules, Technologies & Functional Roles (Report Table 1.1) */}
+          <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-soft space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                Table 1.1: System Modules, Technologies &amp; Functional Roles
+              </h2>
+              <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2.5 py-1 rounded-lg">
+                6 Subsystems
+              </span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 uppercase text-[10px]">
+                    <th className="py-2.5 px-3 rounded-l-xl">Module / Subsystem</th>
+                    <th className="py-2.5 px-3">Technology</th>
+                    <th className="py-2.5 px-3 rounded-r-xl">Functional Role</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  {(sepmData.subsystemsTable11 || []).map((mod) => (
+                    <tr key={mod.module}>
+                      <td className="py-3 px-3 font-bold text-slate-900 dark:text-white whitespace-nowrap">{mod.module}</td>
+                      <td className="py-3 px-3 font-mono text-[11px] text-indigo-600 dark:text-indigo-400 whitespace-nowrap">{mod.technology}</td>
+                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300">{mod.role}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Table 5.1: Team Organisation, Roles & Supervision Structure */}
           <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-soft space-y-4">
             <h2 className="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
               <Users className="w-5 h-5 text-indigo-500" />
-              <span>Team Members &amp; Assigned Responsibilities</span>
+              <span>Table 5.1: Team Organisation, Roles &amp; Supervision Structure</span>
             </h2>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 uppercase text-[10px]">
-                    <th className="py-2.5 px-3 rounded-l-xl">USN</th>
-                    <th className="py-2.5 px-3">Student Name</th>
-                    <th className="py-2.5 px-3">Assigned Module / Role</th>
-                    <th className="py-2.5 px-3 rounded-r-xl">Responsibility</th>
+                    <th className="py-2.5 px-3 rounded-l-xl">Member / Guide</th>
+                    <th className="py-2.5 px-3">USN / Designation</th>
+                    <th className="py-2.5 px-3">Primary Responsibility</th>
+                    <th className="py-2.5 px-3 rounded-r-xl">Assigned Deliverable</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {(meta.team || []).map((member) => (
-                    <tr key={member.usn}>
+                    <tr key={member.usn + member.name}>
+                      <td className="py-3 px-3 font-bold text-slate-900 dark:text-white whitespace-nowrap">
+                        {member.name}
+                      </td>
                       <td className="py-3 px-3 font-mono font-bold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">
                         {member.usn}
                       </td>
-                      <td className="py-3 px-3 font-bold text-slate-900 dark:text-white whitespace-nowrap">
-                        {member.name}
+                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300 font-medium">
+                        {member.responsibility}
                       </td>
                       <td className="py-3 px-3 whitespace-nowrap">
                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
                           {member.assignedModule}
                         </span>
-                      </td>
-                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300 font-medium">
-                        {member.responsibility}
                       </td>
                     </tr>
                   ))}
@@ -369,23 +401,25 @@ export default function ProjectManagement() {
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 uppercase text-[10px]">
-                    <th className="py-2.5 px-3">Model</th>
-                    <th className="py-2.5 px-3">Requirements Flexibility</th>
-                    <th className="py-2.5 px-3">Early Working Delivery</th>
-                    <th className="py-2.5 px-3">Risk Mitigation</th>
-                    <th className="py-2.5 px-3">Doc &amp; Ceremony Overhead</th>
-                    <th className="py-2.5 px-3">Suitability for 24CS51</th>
+                    <th className="py-2.5 px-3">Project Need</th>
+                    <th className="py-2.5 px-3">Waterfall</th>
+                    <th className="py-2.5 px-3">V-Model</th>
+                    <th className="py-2.5 px-3">Prototype</th>
+                    <th className="py-2.5 px-3 text-indigo-600 dark:text-indigo-400">Incremental</th>
+                    <th className="py-2.5 px-3">Spiral</th>
+                    <th className="py-2.5 px-3">Agile</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {(sepmData.processModel?.table21Comparison || []).map((row) => (
-                    <tr key={row.model} className={row.selected ? 'bg-indigo-50/40 dark:bg-indigo-950/20' : ''}>
-                      <td className="py-3 px-3 font-bold text-slate-900 dark:text-white whitespace-nowrap">{row.model}</td>
-                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300">{row.flexibility}</td>
-                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300">{row.earlyDelivery}</td>
-                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300">{row.riskControl}</td>
-                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300">{row.overhead}</td>
-                      <td className="py-3 px-3 font-semibold text-slate-800 dark:text-slate-200">{row.suitability}</td>
+                    <tr key={row.need}>
+                      <td className="py-3 px-3 font-bold text-slate-900 dark:text-white">{row.need}</td>
+                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300">{row.waterfall}</td>
+                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300">{row.vModel}</td>
+                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300">{row.prototype}</td>
+                      <td className="py-3 px-3 font-extrabold text-emerald-600 dark:text-emerald-400 bg-indigo-50/40 dark:bg-indigo-950/20">{row.incremental}</td>
+                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300">{row.spiral}</td>
+                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300">{row.agile}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -395,22 +429,20 @@ export default function ProjectManagement() {
 
           <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-soft space-y-4">
             <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
-              Table 3.1: Why Alternative Process Models Were Not Selected
+              Table 3.1: Reasons Alternative Process Models Were Not Selected
             </h2>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 uppercase text-[10px]">
-                    <th className="py-2.5 px-3">Alternative Model</th>
-                    <th className="py-2.5 px-3">Primary Limitation for SmartPark</th>
-                    <th className="py-2.5 px-3">Rejection Rationale</th>
+                    <th className="py-2.5 px-3">Model</th>
+                    <th className="py-2.5 px-3">Reason Not Selected for Vehicle Parking Management System</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {(sepmData.processModel?.table31NotSelected || []).map((row) => (
                     <tr key={row.model}>
                       <td className="py-3 px-3 font-bold text-slate-900 dark:text-white whitespace-nowrap">{row.model}</td>
-                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300">{row.limitation}</td>
                       <td className="py-3 px-3 text-slate-600 dark:text-slate-300">{row.reason}</td>
                     </tr>
                   ))}
@@ -478,6 +510,19 @@ export default function ProjectManagement() {
                 </div>
               </div>
             ))}
+          </div>
+          <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-soft space-y-4">
+            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+              4.5 Future Increment: Planned Enhancements
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              {(sepmData.futureIncrements || []).map((fi) => (
+                <div key={fi.title} className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-1">
+                  <h4 className="font-bold text-indigo-600 dark:text-indigo-400">{fi.title}</h4>
+                  <p className="text-slate-600 dark:text-slate-300">{fi.detail}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       )}
@@ -598,7 +643,7 @@ export default function ProjectManagement() {
         <div className="space-y-6">
           <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-soft space-y-4">
             <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
-              Table 5.2: Project Schedule &amp; Milestones (Verified Dates + TBC Reviews)
+              Table 5.2: Project Schedule &amp; Release Milestones (M1–M6)
             </h2>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
@@ -872,16 +917,8 @@ export default function ProjectManagement() {
               </h2>
               <div className="text-xs space-y-2">
                 <p>
-                  <strong className="text-slate-700 dark:text-slate-300">GitHub URL:</strong>{' '}
-                  <a
-                    href={sepmData.scm?.repositoryUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1 hover:underline font-mono"
-                  >
-                    <span>{sepmData.scm?.repositoryUrl}</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
+                  <strong className="text-slate-700 dark:text-slate-300">Version Control:</strong>{' '}
+                  <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">Distributed Git VCS (Branch: {meta.activeBranch})</span>
                 </p>
                 <p>
                   <strong className="text-slate-700 dark:text-slate-300">Total Verified Commits on Branch:</strong>{' '}

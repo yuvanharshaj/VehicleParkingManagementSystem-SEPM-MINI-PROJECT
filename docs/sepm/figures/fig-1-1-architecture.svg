@@ -27,7 +27,7 @@
   </style>
 
   <rect class="bg" width="960" height="540" rx="12"/>
-  <text x="32" y="38" class="title">Fig 1.1: SmartPark System Architecture</text>
+  <text x="32" y="38" class="title">Fig 1.1: Vehicle Parking Management System Architecture</text>
   <text x="32" y="56" class="subtitle">Three-Tier React SPA, Express REST API, Atomic Slot Locking &amp; Dual Database Runtime</text>
 
   <!-- Tier 1: Presentation -->

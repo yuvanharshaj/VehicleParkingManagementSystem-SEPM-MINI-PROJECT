@@ -1,7 +1,7 @@
 import puppeteer from 'puppeteer-core';
 
 const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const PROD_URL = 'https://smartpark-client.vercel.app';
+const PROD_URL = 'https://vpms-client.vercel.app';
 
 const log = (msg) => console.log(`[PROD-VERIFY] ${msg}`);
 

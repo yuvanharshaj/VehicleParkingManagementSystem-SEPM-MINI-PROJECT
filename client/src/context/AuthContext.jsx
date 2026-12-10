@@ -7,21 +7,21 @@ const AuthContext = createContext();
 // Authentication provider managing user session, login, registration, and role checks
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem('smartpark_user');
+    const saved = localStorage.getItem('vpms_user');
     return saved ? JSON.parse(saved) : null;
   });
-  const [token, setToken] = useState(() => localStorage.getItem('smartpark_token'));
+  const [token, setToken] = useState(() => localStorage.getItem('vpms_token'));
   const [loading, setLoading] = useState(true);
 
   // Validate existing token and restore user profile on mount
   useEffect(() => {
     const checkAuth = async () => {
-      const storedToken = localStorage.getItem('smartpark_token');
+      const storedToken = localStorage.getItem('vpms_token');
       if (storedToken) {
         try {
           const res = await api.get('/auth/me');
           setUser(res.data.user);
-          localStorage.setItem('smartpark_user', JSON.stringify(res.data.user));
+          localStorage.setItem('vpms_user', JSON.stringify(res.data.user));
         } catch (err) {
           // Handled by api interceptor
         }
@@ -36,8 +36,8 @@ export const AuthProvider = ({ children }) => {
   const saveSession = (newToken, newUser) => {
     setToken(newToken);
     setUser(newUser);
-    localStorage.setItem('smartpark_token', newToken);
-    localStorage.setItem('smartpark_user', JSON.stringify(newUser));
+    localStorage.setItem('vpms_token', newToken);
+    localStorage.setItem('vpms_user', JSON.stringify(newUser));
   };
 
   // Authenticate user with credentials
@@ -71,8 +71,8 @@ export const AuthProvider = ({ children }) => {
   // Instant one-click demo login for driver or admin
   const demoLogin = async (role = 'user') => {
     const credentials = role === 'admin'
-      ? { email: 'admin@smartpark.com', password: 'Admin@123' }
-      : { email: 'user@smartpark.com', password: 'User@123' };
+      ? { email: 'admin@vpms.in', password: 'Admin@123' }
+      : { email: 'driver@vpms.in', password: 'User@123' };
     
     return await login(credentials.email, credentials.password);
   };
@@ -81,8 +81,8 @@ export const AuthProvider = ({ children }) => {
   const logout = (showToast = true) => {
     setUser(null);
     setToken(null);
-    localStorage.removeItem('smartpark_token');
-    localStorage.removeItem('smartpark_user');
+    localStorage.removeItem('vpms_token');
+    localStorage.removeItem('vpms_user');
     if (showToast) {
       toast.success('Logged out successfully.');
     }
@@ -93,7 +93,7 @@ export const AuthProvider = ({ children }) => {
     try {
       const res = await api.put('/auth/profile', profileData);
       setUser(res.data.user);
-      localStorage.setItem('smartpark_user', JSON.stringify(res.data.user));
+      localStorage.setItem('vpms_user', JSON.stringify(res.data.user));
       toast.success('Profile updated successfully!');
       return { success: true, user: res.data.user };
     } catch (err) {

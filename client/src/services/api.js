@@ -13,7 +13,7 @@ const api = axios.create({
 
 // Interceptor to attach Bearer token to outgoing requests
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('smartpark_token');
+  const token = localStorage.getItem('vpms_token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
@@ -29,8 +29,8 @@ api.interceptors.response.use(
     if (error.response && error.response.status === 401) {
       // Avoid redirect loops on the login page itself
       if (window.location.pathname !== '/login' && window.location.pathname !== '/register') {
-        localStorage.removeItem('smartpark_token');
-        localStorage.removeItem('smartpark_user');
+        localStorage.removeItem('vpms_token');
+        localStorage.removeItem('vpms_user');
         toast.error('Your session expired, please log in again.');
         window.location.href = '/login';
       }

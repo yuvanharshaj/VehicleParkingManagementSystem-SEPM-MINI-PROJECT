@@ -77,7 +77,7 @@
   <text x="334" y="360" class="mono">   startTime, endTime : Date</text>
   <text x="334" y="378" class="mono">   totalAmount : Number</text>
   <text x="334" y="396" class="mono">   status : confirmed|completed|cancelled</text>
-  <text x="334" y="414" class="mono">UK ticketCode : String (SPK-...)</text>
+  <text x="334" y="414" class="mono">UK ticketCode : String (VPMS-...)</text>
   <text x="334" y="436" class="mono">IX (slot, status, start, end)</text>
   <text x="334" y="452" class="mono">UX partial confirmed (slot,start,end)</text>
 

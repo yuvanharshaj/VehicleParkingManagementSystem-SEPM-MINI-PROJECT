@@ -1,4 +1,4 @@
-# SmartPark API Documentation
+# Vehicle Parking Management System API Documentation
 
 Base URL: `http://localhost:5000/api`
 
@@ -13,7 +13,7 @@ Base URL: `http://localhost:5000/api`
 ```json
 {
   "name": "Yuvan Harsha",
-  "email": "user@smartpark.com",
+  "email": "driver@vpms.in",
   "password": "User@123",
   "vehicleNumber": "KA-04-MK-5566"
 }
@@ -26,7 +26,7 @@ Base URL: `http://localhost:5000/api`
   "user": {
     "_id": "672cf1e0819fdf0012ab34cd",
     "name": "Yuvan Harsha",
-    "email": "user@smartpark.com",
+    "email": "driver@vpms.in",
     "role": "user",
     "vehicleNumber": "KA-04-MK-5566",
     "createdAt": "2026-11-07T10:30:00.000Z"
@@ -40,7 +40,7 @@ Base URL: `http://localhost:5000/api`
 - **Request Body**:
 ```json
 {
-  "email": "admin@smartpark.com",
+  "email": "admin@vpms.in",
   "password": "Admin@123"
 }
 ```
@@ -51,8 +51,8 @@ Base URL: `http://localhost:5000/api`
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
   "user": {
     "_id": "672cf1e0819fdf0012ab34ca",
-    "name": "SmartPark Admin",
-    "email": "admin@smartpark.com",
+    "name": "Vehicle Parking Management System Admin",
+    "email": "admin@vpms.in",
     "role": "admin",
     "vehicleNumber": "KA-01-AD-1000"
   }
@@ -69,7 +69,7 @@ Base URL: `http://localhost:5000/api`
   "user": {
     "_id": "672cf1e0819fdf0012ab34cd",
     "name": "Yuvan Harsha",
-    "email": "user@smartpark.com",
+    "email": "driver@vpms.in",
     "role": "user",
     "vehicleNumber": "KA-04-MK-5566"
   }
@@ -168,7 +168,7 @@ Base URL: `http://localhost:5000/api`
       "bookingInfo": {
         "startTime": "2026-11-08T09:30:00.000Z",
         "endTime": "2026-11-08T11:30:00.000Z",
-        "ticketCode": "SPK-4AB91X"
+        "ticketCode": "VPMS-4AB91X"
       }
     }
   ]
@@ -224,7 +224,7 @@ Base URL: `http://localhost:5000/api`
     "user": {
       "_id": "672cf1e0819fdf0012ab34cd",
       "name": "Yuvan Harsha",
-      "email": "user@smartpark.com"
+      "email": "driver@vpms.in"
     },
     "lot": {
       "_id": "672cf1e0819fdf0012ab34cb",
@@ -243,7 +243,7 @@ Base URL: `http://localhost:5000/api`
     "endTime": "2026-11-08T12:00:00.000Z",
     "totalAmount": 120,
     "status": "confirmed",
-    "ticketCode": "SPK-G8A9Z1"
+    "ticketCode": "VPMS-G8A9Z1"
   }
 }
 ```
@@ -263,7 +263,7 @@ Base URL: `http://localhost:5000/api`
       "slot": { "slotNumber": "M01", "type": "car" },
       "totalAmount": 120,
       "status": "confirmed",
-      "ticketCode": "SPK-G8A9Z1",
+      "ticketCode": "VPMS-G8A9Z1",
       "startTime": "2026-11-08T10:00:00.000Z",
       "endTime": "2026-11-08T12:00:00.000Z"
     }

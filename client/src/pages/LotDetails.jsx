@@ -62,7 +62,7 @@ export default function LotDetails() {
 
   useEffect(() => {
     if (lot?.name) {
-      document.title = `${lot.name} — SmartPark Slot Reservation`;
+      document.title = `${lot.name} — Vehicle Parking Management System`;
     }
   }, [lot]);
 

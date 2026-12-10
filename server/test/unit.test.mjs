@@ -41,7 +41,7 @@ test('[UT-02] Vehicle plate validator and formatter enforce Indian registration 
 });
 
 test('[UT-03] Email, password rules, and password strength indicator work accurately', () => {
-  assert.equal(validateEmail('driver@smartpark.com').isValid, true);
+  assert.equal(validateEmail('driver@vpms.in').isValid, true);
   assert.equal(validateEmail('not-an-email').isValid, false);
   assert.equal(validatePassword('Pass1234').isValid, true);
   assert.equal(validatePassword('onlyletters').isValid, false);
@@ -114,11 +114,11 @@ test('[UT-06] checkOperatingHours enforces same-day daytime limits and rejects m
   assert.equal(checkOperatingHours(sNight, eNight, '20:00', '06:00'), true);
 });
 
-test('[UT-07] generateTicketCode generates SPK- prefixed uppercase alphanumeric codes', () => {
+test('[UT-07] generateTicketCode generates VPMS- prefixed uppercase alphanumeric codes', () => {
   const codes = new Set();
   for (let i = 0; i < 20; i++) {
     const code = generateTicketCode();
-    assert.match(code, /^SPK-[A-Z0-9]{4,6}$/);
+    assert.match(code, /^VPMS-[A-Z0-9]{4,6}$/);
     codes.add(code);
   }
   assert.ok(codes.size > 1);
@@ -148,7 +148,7 @@ test('[UT-09] Booking model toJSON derives completed status lazily when endTime 
     endTime: new Date(Date.now() - 60000),
     totalAmount: 100,
     status: 'confirmed',
-    ticketCode: 'SPK-PAST01'
+    ticketCode: 'VPMS-PAST01'
   });
   assert.equal(pastConfirmed.toJSON().status, 'completed');
 
@@ -161,7 +161,7 @@ test('[UT-09] Booking model toJSON derives completed status lazily when endTime 
     endTime: new Date(Date.now() + 7200000),
     totalAmount: 100,
     status: 'confirmed',
-    ticketCode: 'SPK-FUT001'
+    ticketCode: 'VPMS-FUT001'
   });
   assert.equal(futureConfirmed.toJSON().status, 'confirmed');
 });

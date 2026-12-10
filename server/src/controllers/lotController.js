@@ -7,15 +7,17 @@ const getLots = async (req, res, next) => {
   try {
     const { city, search } = req.query;
     const filter = {};
+    const escapeRegex = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-    if (city) {
-      filter.city = new RegExp(city, 'i');
+    if (city && typeof city === 'string' && city.trim()) {
+      filter.city = new RegExp(escapeRegex(city.trim()), 'i');
     }
-    if (search) {
+    if (search && typeof search === 'string' && search.trim()) {
+      const safeSearch = escapeRegex(search.trim());
       filter.$or = [
-        { name: new RegExp(search, 'i') },
-        { address: new RegExp(search, 'i') },
-        { city: new RegExp(search, 'i') }
+        { name: new RegExp(safeSearch, 'i') },
+        { address: new RegExp(safeSearch, 'i') },
+        { city: new RegExp(safeSearch, 'i') }
       ];
     }
 
@@ -148,8 +150,27 @@ const createLot = async (req, res, next) => {
 // Update an existing parking lot (Admin only)
 const updateLot = async (req, res, next) => {
   try {
-    const lot = await ParkingLot.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,
+    const allowedFields = [
+      'name',
+      'address',
+      'city',
+      'lat',
+      'lng',
+      'totalSlots',
+      'pricePerHour',
+      'openTime',
+      'closeTime',
+      'imageUrl'
+    ];
+    const updates = {};
+    for (const key of allowedFields) {
+      if (req.body[key] !== undefined) {
+        updates[key] = req.body[key];
+      }
+    }
+
+    const lot = await ParkingLot.findByIdAndUpdate(req.params.id, updates, {
+      returnDocument: 'after',
       runValidators: true
     });
 
@@ -181,7 +202,10 @@ const deleteLot = async (req, res, next) => {
       });
     }
 
-    await Slot.deleteMany({ lot: lot._id });
+    await Promise.all([
+      Slot.deleteMany({ lot: lot._id }),
+      Booking.deleteMany({ lot: lot._id })
+    ]);
     await lot.deleteOne();
 
     res.status(200).json({
@@ -216,6 +240,18 @@ const getLotSlots = async (req, res, next) => {
     if (start && end) {
       windowStart = new Date(start);
       windowEnd = new Date(end);
+      if (Number.isNaN(windowStart.getTime()) || Number.isNaN(windowEnd.getTime())) {
+        return res.status(400).json({
+          success: false,
+          message: 'Please provide valid start and end timestamps'
+        });
+      }
+      if (windowEnd <= windowStart) {
+        return res.status(400).json({
+          success: false,
+          message: 'End time must be after start time'
+        });
+      }
     } else {
       // Default window: now to 1 hour from now
       windowStart = new Date();
@@ -281,10 +317,10 @@ const getLotSlots = async (req, res, next) => {
 // Toggle slot maintenance status between available and maintenance (Admin only)
 const toggleSlotMaintenance = async (req, res, next) => {
   try {
-    const { slotId } = req.params;
+    const { id, slotId } = req.params;
     const slot = await Slot.findById(slotId);
 
-    if (!slot) {
+    if (!slot || (id && slot.lot.toString() !== id)) {
       return res.status(404).json({
         success: false,
         message: 'Slot not found'

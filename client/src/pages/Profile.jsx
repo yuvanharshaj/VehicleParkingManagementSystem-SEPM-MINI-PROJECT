@@ -16,12 +16,20 @@ export default function Profile() {
   const { user, updateProfile, changePassword, logout } = useAuth();
 
   useEffect(() => {
-    document.title = 'My Profile — SmartPark';
+    document.title = 'My Profile — Vehicle Parking Management System';
   }, []);
 
   // Profile Form state
   const [name, setName] = useState(user?.name || '');
-  const [vehicleNumber, setVehicleNumber] = useState(user?.vehicleNumber || '');
+  const [vehicleNumber, setVehicleNumber] = useState(formatVehicleNumber(user?.vehicleNumber || ''));
+
+  // Sync profile fields cleanly if auth state hydrates or updates
+  useEffect(() => {
+    if (user) {
+      setName(user.name || '');
+      setVehicleNumber(formatVehicleNumber(user.vehicleNumber || ''));
+    }
+  }, [user]);
   const [profileErrors, setProfileErrors] = useState({});
   const [profileTouched, setProfileTouched] = useState({});
   const [savingProfile, setSavingProfile] = useState(false);

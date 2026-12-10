@@ -30,7 +30,7 @@ export default function MyBookings() {
   };
 
   useEffect(() => {
-    document.title = 'My Parking Bookings — SmartPark';
+    document.title = 'My Parking Bookings — Vehicle Parking Management System';
     fetchMyBookings();
   }, []);
 

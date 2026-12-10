@@ -27,7 +27,7 @@
   </style>
 
   <rect class="bg" width="960" height="470" rx="12"/>
-  <text x="32" y="38" class="title">Fig 4.1: SmartPark Increment Delivery Breakdown</text>
+  <text x="32" y="38" class="title">Fig 4.1: Vehicle Parking System Increment Delivery Breakdown</text>
   <text x="32" y="56" class="subtitle">Mapped Directly to Verified Repository Commits, Functional Requirements, and Module Deliverables</text>
 
   <!-- Inc 1 -->
@@ -55,7 +55,7 @@
   <text x="114" y="325" text-anchor="middle" class="mono" style="fill:#fef3c7">669d41b | 2026-11-07</text>
   <text x="200" y="300" class="h1">Strict Validation Parity, A5 PDF Ticket &amp; Serverless Production Hardening</text>
   <text x="200" y="320" class="txt">FR10, FR12, FR13, NFR2, NFR3, NFR6 | Shared Regex Validators, jsPDF Ticket, Cron->Lazy Completion, Atlas + Vercel</text>
-  <text x="200" y="338" class="mono">Tag: inc-3-hardening-deploy | Commits 240eed1..669d41b (FSD Docs completed 9830970)</text>
+  <text x="200" y="338" class="mono">Tag: inc-3-hardening-deploy | Commits 240eed1..669d41b (Docs completed 9830970)</text>
 
   <!-- Inc 4 -->
   <rect x="32" y="362" width="896" height="82" class="box" fill="#fdf2f8" stroke="#ec4899"/>

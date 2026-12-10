@@ -1,6 +1,6 @@
-# SmartPark Backend Server
+# Vehicle Parking Management System Backend Server
 
-REST API for the SmartPark Smart Parking Reservation and Management System. Built with Node.js, Express, MongoDB (Mongoose), JWT authentication, role-based access control, and node-cron.
+REST API for the Vehicle Parking Management System Vehicle Parking Management Systeming Reservation and Management System. Built with Node.js, Express, MongoDB (Mongoose), JWT authentication, role-based access control, and node-cron.
 
 ---
 
@@ -28,7 +28,7 @@ Default `.env` configuration:
 PORT=5000
 NODE_ENV=development
 MONGO_URI=
-JWT_SECRET=supersecret_smartpark_jwt_key_2026
+JWT_SECRET=supersecret_vpms_jwt_key_2026
 JWT_EXPIRES_IN=7d
 ```
 *(Leave `MONGO_URI` blank to run completely zero-setup in memory!)*
@@ -39,8 +39,8 @@ Populate default admin, users, Bengaluru parking lots, slots, and bookings:
 npm run seed
 ```
 > **Default Credentials:**
-> - **Admin:** `admin@smartpark.com` / `Admin@123`
-> - **User:** `user@smartpark.com` / `User@123`
+> - **Admin:** `admin@vpms.in` / `Admin@123`
+> - **User:** `driver@vpms.in` / `User@123`
 
 ### 5. Start the Server & Run Smoke Test
 Run the development server with live reload:

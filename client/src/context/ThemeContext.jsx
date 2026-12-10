@@ -5,7 +5,7 @@ const ThemeContext = createContext();
 // Theme provider managing light and dark mode state and HTML class toggling
 export const ThemeProvider = ({ children }) => {
   const [isDark, setIsDark] = useState(() => {
-    const saved = localStorage.getItem('smartpark_theme');
+    const saved = localStorage.getItem('vpms_theme');
     if (saved) return saved === 'dark';
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
@@ -13,10 +13,10 @@ export const ThemeProvider = ({ children }) => {
   useEffect(() => {
     if (isDark) {
       document.documentElement.classList.add('dark');
-      localStorage.setItem('smartpark_theme', 'dark');
+      localStorage.setItem('vpms_theme', 'dark');
     } else {
       document.documentElement.classList.remove('dark');
-      localStorage.setItem('smartpark_theme', 'light');
+      localStorage.setItem('vpms_theme', 'light');
     }
   }, [isDark]);
 

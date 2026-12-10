@@ -54,7 +54,7 @@ export default function LoginRegister({ initialMode = 'login' }) {
   const from = location.state?.from?.pathname || '/find';
 
   useEffect(() => {
-    document.title = isLogin ? 'Sign In — SmartPark' : 'Register Account — SmartPark';
+    document.title = isLogin ? 'Sign In — Vehicle Parking Management System' : 'Register Account — Vehicle Parking Management System';
     // Clear errors when toggling between login and register
     setErrors({});
     setTouched({});
@@ -212,7 +212,7 @@ export default function LoginRegister({ initialMode = 'login' }) {
             <Car className="w-7 h-7" />
           </div>
           <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-            {isLogin ? 'Sign In to SmartPark' : 'Create Your Account'}
+            {isLogin ? 'Sign In to VPMS' : 'Create Driver Account'}
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
             {isLogin ? 'Access your active reservations and tickets' : 'Join thousands of drivers enjoying zero-wait parking'}
@@ -435,7 +435,7 @@ export default function LoginRegister({ initialMode = 'login' }) {
               disabled={submitting || !isFormValid()}
               className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-bold shadow-md transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <span>{submitting ? 'Please wait...' : isLogin ? 'Sign In to SmartPark' : 'Create My Account'}</span>
+              <span>{submitting ? 'Please wait...' : isLogin ? 'Sign In' : 'Create My Account'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 

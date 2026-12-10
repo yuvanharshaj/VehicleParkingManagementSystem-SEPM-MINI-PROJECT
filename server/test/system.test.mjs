@@ -52,11 +52,11 @@ before(async () => {
   const [adminLogin, driverLogin] = await Promise.all([
     api('/api/auth/login', {
       method: 'POST',
-      body: { email: 'admin@smartpark.com', password: 'Admin@123' }
+      body: { email: 'admin@vpms.in', password: 'Admin@123' }
     }),
     api('/api/auth/login', {
       method: 'POST',
-      body: { email: 'user@smartpark.com', password: 'User@123' }
+      body: { email: 'driver@vpms.in', password: 'User@123' }
     })
   ]);
   adminToken = adminLogin.data.token;
@@ -260,7 +260,7 @@ test('[ST-05] Admin creates facility, edits hourly tariff, driver books slot, an
 });
 
 test('[ST-06] Lazy serverless completion transitions expired confirmed bookings without background cron', async () => {
-  const driver = await User.findOne({ email: 'user@smartpark.com' });
+  const driver = await User.findOne({ email: 'driver@vpms.in' });
   const lot = await ParkingLot.findOne();
   const slot = await Slot.findOne({ lot: lot._id });
 
@@ -273,7 +273,7 @@ test('[ST-06] Lazy serverless completion transitions expired confirmed bookings 
     endTime: new Date(Date.now() - 3600000),
     totalAmount: lot.pricePerHour * 3,
     status: 'confirmed',
-    ticketCode: `SPK-EXP${Date.now().toString().slice(-4)}`
+    ticketCode: `VPMS-EXP${Date.now().toString().slice(-4)}`
   });
 
   const myRes = await api('/api/bookings/my', {
@@ -329,7 +329,7 @@ test('[ST-07] Admin stats revenueToday, totalBookings, and pagination reflect li
 });
 
 test('[ST-08] JSON snapshot export and restore preserves collection counts and password hashes', async () => {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'smartpark-bak-'));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vpms-bak-'));
   try {
     const [users, lots, slots, bookings] = await Promise.all([
       User.find().select('+password').lean(),
@@ -362,7 +362,7 @@ test('[ST-08] JSON snapshot export and restore preserves collection counts and p
 
     const loginCheck = await api('/api/auth/login', {
       method: 'POST',
-      body: { email: 'user@smartpark.com', password: 'User@123' }
+      body: { email: 'driver@vpms.in', password: 'User@123' }
     });
     assert.equal(loginCheck.status, 200);
   } finally {

@@ -48,7 +48,7 @@ before(async () => {
   const [adminLogin, lotsRes] = await Promise.all([
     api('/api/auth/login', {
       method: 'POST',
-      body: { email: 'admin@smartpark.com', password: 'Admin@123' }
+      body: { email: 'admin@vpms.in', password: 'Admin@123' }
     }),
     api('/api/lots')
   ]);
@@ -134,7 +134,7 @@ test('[IT-03] Login issues valid JWT and /api/auth/me blocks unauthenticated or 
 
   const wrongPw = await api('/api/auth/login', {
     method: 'POST',
-    body: { email: 'user@smartpark.com', password: 'WrongPassword1' }
+    body: { email: 'driver@vpms.in', password: 'WrongPassword1' }
   });
   assert.equal(wrongPw.status, 401);
 });
@@ -148,6 +148,13 @@ test('[IT-04] Profile update and password change verify currentPassword', async 
   assert.equal(upd.status, 200);
   assert.equal(upd.data.user.name, 'Yuvan Updated');
   assert.equal(upd.data.user.vehicleNumber, 'KA05MN9988');
+
+  const weakPass = await api('/api/auth/password', {
+    method: 'PUT',
+    headers: { Authorization: `Bearer ${driverToken}` },
+    body: { currentPassword: 'Password123', newPassword: 'weak' }
+  });
+  assert.equal(weakPass.status, 400);
 
   const badPass = await api('/api/auth/password', {
     method: 'PUT',
@@ -177,6 +184,10 @@ test('[IT-05] GET /api/lots returns enriched lots with availableSlotsCount, slot
   const filtered = await api('/api/lots?search=Koramangala');
   assert.equal(filtered.status, 200);
   assert.ok(filtered.data.lots.some((l) => l.name.includes('Koramangala')));
+
+  const regexChars = await api('/api/lots?search=' + encodeURIComponent('.*[(]'));
+  assert.equal(regexChars.status, 200);
+  assert.equal(regexChars.data.lots.length, 0);
 });
 
 test('[IT-06] GET /api/lots/:id/slots returns accurate free, booked, and maintenance breakdown', async () => {
@@ -190,6 +201,9 @@ test('[IT-06] GET /api/lots/:id/slots returns accurate free, booked, and mainten
 
   const missingLot = await api('/api/lots/507f1f77bcf86cd799439099/slots');
   assert.equal(missingLot.status, 404);
+
+  const badDates = await api(`/api/lots/${lot._id}/slots?start=invalid&end=invalid`);
+  assert.equal(badDates.status, 400);
 });
 
 test('[IT-07] Admin lot CRUD succeeds for admin and rejects non-admin with 403', async () => {
@@ -368,7 +382,7 @@ test('[IT-10] Booking creation rejects midnight-crossing outside operating hours
 });
 
 let testBookingId;
-test('[IT-11] Valid booking calculates fare cleanly and emits ticketCode SPK-XXXXXX', async () => {
+test('[IT-11] Valid booking calculates fare cleanly and emits ticketCode VPMS-XXXXXX', async () => {
   const lot = seededLots[1];
   const { start, end } = tomorrowWindow(13, 16); // 3 hours
   const slotRes = await api(`/api/lots/${lot._id}/slots?start=${start}&end=${end}`);
@@ -387,7 +401,7 @@ test('[IT-11] Valid booking calculates fare cleanly and emits ticketCode SPK-XXX
   });
   assert.equal(res.status, 201);
   assert.equal(res.data.booking.totalAmount, 3 * lot.pricePerHour);
-  assert.match(res.data.booking.ticketCode, /^SPK-/);
+  assert.match(res.data.booking.ticketCode, /^VPMS-/);
   assert.equal(res.data.booking.vehicleNumber, 'KA03KZ7273');
   testBookingId = res.data.booking._id;
 });
@@ -430,6 +444,12 @@ test('[IT-13] Admin stats and all-bookings endpoints work for admin and return 4
   assert.equal(adminStats.status, 200);
   assert.equal(typeof adminStats.data.stats.revenueToday, 'number');
   assert.equal(adminStats.data.stats.last7DaysBookings.length, 7);
+
+  const clampedBookings = await api('/api/bookings?page=-3&limit=999', {
+    headers: { Authorization: `Bearer ${adminToken}` }
+  });
+  assert.equal(clampedBookings.status, 200);
+  assert.equal(clampedBookings.data.page, 1);
 });
 
 test('[IT-14] Security middleware sets Helmet headers and sanitizes NoSQL injection operators', async () => {
@@ -442,4 +462,11 @@ test('[IT-14] Security middleware sets Helmet headers and sanitizes NoSQL inject
   });
   assert.equal(injLogin.status, 400);
   assert.equal(injLogin.data.token, undefined);
+
+  const badJsonRes = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{"email":'
+  });
+  assert.equal(badJsonRes.status, 400);
 });

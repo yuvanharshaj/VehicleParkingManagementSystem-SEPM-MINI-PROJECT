@@ -19,7 +19,7 @@ const assert = (condition, message) => {
 // Execute complete end-to-end smoke test suite
 const runSmokeTest = async () => {
   console.log('==============================================');
-  console.log('   Starting SmartPark API Smoke Test Suite    ');
+  console.log('   Starting VPMS API Smoke Test Suite    ');
   console.log('==============================================');
 
   let server;
@@ -127,7 +127,7 @@ const runSmokeTest = async () => {
     assert(bookRes.status === 201, 'Booking created successfully with HTTP 201');
     assert(bookJson.booking.status === 'confirmed', 'Booking status is confirmed');
     assert(bookJson.booking.totalAmount === 2 * targetLot.pricePerHour, 'Booking price calculated correctly (2 hrs x price)');
-    assert(bookJson.booking.ticketCode.startsWith('SPK-'), 'Ticket code generated in SPK-XXXX format');
+    assert(bookJson.booking.ticketCode.startsWith('VPMS-'), 'Ticket code generated in VPMS-XXXX format');
     const createdBookingId = bookJson.booking._id;
 
     // Test 7: Overlapping booking rejection
@@ -156,7 +156,7 @@ const runSmokeTest = async () => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        email: 'admin@smartpark.com',
+        email: 'admin@vpms.in',
         password: 'Admin@123'
       })
     });

@@ -4,7 +4,7 @@ import path from 'path';
 
 const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const BASE_URL = 'http://localhost:5173';
-const SCREENSHOTS_DIR = path.resolve('docs', 'screenshots');
+const SCREENSHOTS_DIR = path.resolve('docs', 'sepm', 'screenshots');
 
 const log = (msg) => console.log(`[E2E-STEP8] ${msg}`);
 
@@ -52,8 +52,8 @@ async function runStep8Verification() {
       }
     });
     await new Promise((r) => setTimeout(r, 400));
-    await page.screenshot({ path: path.join(SCREENSHOTS_DIR, 'landing.png'), fullPage: true });
-    log('✅ Landing page verified & saved docs/screenshots/landing.png');
+    await page.screenshot({ path: path.join(SCREENSHOTS_DIR, 'e2e-landing.png'), fullPage: true });
+    log('✅ Landing page verified & saved docs/sepm/screenshots/e2e-landing.png');
 
     // 2. Register Form Strict Validation Rejection in UI
     log('2. Testing Register Form UI Validation Rejection (Bad Values)...');
@@ -154,8 +154,8 @@ async function runStep8Verification() {
     });
     await new Promise((r) => setTimeout(r, 500));
 
-    await page.screenshot({ path: path.join(SCREENSHOTS_DIR, 'slot-picker.png'), fullPage: true });
-    log('✅ Slot picker verified & saved docs/screenshots/slot-picker.png');
+    await page.screenshot({ path: path.join(SCREENSHOTS_DIR, 'e2e-slot-picker.png'), fullPage: true });
+    log('✅ Slot picker verified & saved docs/sepm/screenshots/e2e-slot-picker.png');
 
     // Pick first free slot
     await page.evaluate(() => {
@@ -268,10 +268,10 @@ async function runStep8Verification() {
     await page.waitForSelector('.recharts-responsive-container', { timeout: 10000 });
     await new Promise((r) => setTimeout(r, 1200));
     await page.screenshot({
-      path: path.join(SCREENSHOTS_DIR, 'admin-dashboard.png'),
+      path: path.join(SCREENSHOTS_DIR, 'e2e-admin-dashboard.png'),
       fullPage: true
     });
-    log('✅ Admin dashboard verified & saved docs/screenshots/admin-dashboard.png');
+    log('✅ Admin dashboard verified & saved docs/sepm/screenshots/e2e-admin-dashboard.png');
 
     // 10. Admin Add Lot with Strict Validation Check
     log('10. Testing Admin Add Lot with Strict Validation...');

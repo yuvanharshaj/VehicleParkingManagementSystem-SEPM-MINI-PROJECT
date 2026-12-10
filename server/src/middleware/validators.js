@@ -214,6 +214,7 @@ const validateLot = [
 ];
 
 module.exports = {
+  PASSWORD_REGEX,
   handleValidationErrors,
   validateRegister,
   validateLogin,

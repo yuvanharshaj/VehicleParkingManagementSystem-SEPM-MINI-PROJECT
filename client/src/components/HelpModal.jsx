@@ -23,12 +23,12 @@ export default function HelpModal() {
       <Modal
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
-        title="SmartPark 4-Step Quick Guide"
+        title="Vehicle Parking Management System — 4-Step Guide"
         maxWidth="max-w-lg"
       >
         <div className="space-y-4 text-left">
           <p className="text-xs text-slate-600 dark:text-slate-300">
-            Welcome to SmartPark! Reserve guaranteed parking in Bengaluru in four simple steps:
+            Reserve guaranteed parking across Bengaluru hubs in four simple steps:
           </p>
 
           <div className="space-y-3">

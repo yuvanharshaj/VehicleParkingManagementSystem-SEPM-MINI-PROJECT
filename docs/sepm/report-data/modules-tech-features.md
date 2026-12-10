@@ -1,4 +1,4 @@
-# SmartPark Factual Inventory: Modules, Technology Stack & Features
+# Vehicle Parking Management System Factual Inventory: Modules, Technology Stack & Features
 
 ## 1. Software Modules Implemented
 1. **Authentication & RBAC Module**: User registration (`POST /api/auth/register`), login (`POST /api/auth/login`), session check (`GET /api/auth/me`), profile/password updates (`PUT /api/auth/profile`, `/password`), JWT verification & `authorize('admin')` role gate (`authController.js`, `middleware/auth.js`, `AuthContext.jsx`).
@@ -15,6 +15,6 @@
 - **Testing & Local DB**: Node built-in `node:test`, `mongodb-memory-server` `10.1.3`, `puppeteer-core` `24.40.0` (root), Python Playwright (local verification only).
 
 ## 3. Factual Metrics Summary
-- **Source Size**: 9515 Code LOC (9.515 KLOC) across 66 source files.
-- **Basic COCOMO (Organic)**: Effort = 25.56 PM | Duration = 8.57 Months | Staffing = 2.98 Persons.
+- **Source Size**: 9715 Code LOC (9.715 KLOC) across 66 source files.
+- **Basic COCOMO (Organic)**: Effort = 26.12 PM | Duration = 8.64 Months | Staffing = 3.02 Persons.
 - **Automated Test Execution**: 34/34 Passed (12 Unit, 14 Integration, 8 System) + 10 Smoke + 14 Validation tests.

@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Booking = require('../models/Booking');
 const ParkingLot = require('../models/ParkingLot');
 const Slot = require('../models/Slot');
@@ -41,7 +42,7 @@ const checkOperatingHours = (start, end, openTime, closeTime) => {
 
 // Generate a random unique ticket code
 const generateTicketCode = () => {
-  return 'SPK-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+  return 'VPMS-' + Math.random().toString(36).substring(2, 8).toUpperCase();
 };
 
 // Lazily synchronize expired confirmed bookings to completed status without background cron
@@ -76,6 +77,12 @@ const createBooking = async (req, res, next) => {
 
     const start = new Date(startTime);
     const end = new Date(endTime);
+    if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please provide valid startTime and endTime values.'
+      });
+    }
     const now = new Date();
 
     // Rule 1: Start time must be in the future (allowing 1 min leeway for network transit)
@@ -154,7 +161,7 @@ const createBooking = async (req, res, next) => {
           ]
         },
         { $set: { lockExpiresAt: lockId } },
-        { new: true }
+        { returnDocument: 'after' }
       );
       if (lockedSlot) {
         lockAcquired = true;
@@ -316,10 +323,16 @@ const getAllBookings = async (req, res, next) => {
     const { status, lotId, page = 1, limit = 50 } = req.query;
     const filter = {};
 
-    if (status) filter.status = status;
-    if (lotId) filter.lot = lotId;
+    if (status && ['confirmed', 'completed', 'cancelled'].includes(String(status))) {
+      filter.status = String(status);
+    }
+    if (lotId && mongoose.Types.ObjectId.isValid(String(lotId))) {
+      filter.lot = String(lotId);
+    }
 
-    const skip = (Number(page) - 1) * Number(limit);
+    const parsedPage = Math.max(1, parseInt(page, 10) || 1);
+    const parsedLimit = Math.min(100, Math.max(1, parseInt(limit, 10) || 50));
+    const skip = (parsedPage - 1) * parsedLimit;
 
     const [bookings, total] = await Promise.all([
       Booking.find(filter)
@@ -328,15 +341,15 @@ const getAllBookings = async (req, res, next) => {
         .populate('slot', 'slotNumber type')
         .sort({ createdAt: -1 })
         .skip(skip)
-        .limit(Number(limit)),
+        .limit(parsedLimit),
       Booking.countDocuments(filter)
     ]);
 
     res.status(200).json({
       success: true,
       total,
-      page: Number(page),
-      pages: Math.ceil(total / Number(limit)),
+      page: parsedPage,
+      pages: Math.ceil(total / parsedLimit),
       count: bookings.length,
       bookings
     });

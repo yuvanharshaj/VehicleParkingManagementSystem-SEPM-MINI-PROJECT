@@ -84,7 +84,7 @@ export default function AdminDashboard() {
   const [loadingSlots, setLoadingSlots] = useState(false);
 
   useEffect(() => {
-    document.title = 'Admin Dashboard — SmartPark';
+    document.title = 'Admin Dashboard — Vehicle Parking Management System';
   }, []);
 
   // Fetch dashboard stats, all bookings, and parking lots from backend

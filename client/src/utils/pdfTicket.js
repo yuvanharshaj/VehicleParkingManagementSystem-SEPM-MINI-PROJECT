@@ -23,8 +23,8 @@ export const downloadPdfTicket = async (booking, user = null) => {
       throw new Error('No booking details provided');
     }
 
-    const ticketCode = booking.ticketCode || 'SPK-PASS';
-    const lotName = booking.lot?.name || booking.facility || 'SmartPark Facility';
+    const ticketCode = booking.ticketCode || 'VPMS-PASS';
+    const lotName = booking.lot?.name || booking.facility || 'VPMS Parking Facility';
     const lotAddress = booking.lot?.address
       ? `${booking.lot.address}, ${booking.lot.city || 'Bengaluru'}`
       : booking.address || 'Bengaluru, Karnataka';
@@ -34,7 +34,7 @@ export const downloadPdfTicket = async (booking, user = null) => {
     const endTimeFormatted = formatDateTime(booking.endTime);
     const totalAmount = booking.totalAmount || 0;
     const status = (booking.status || 'confirmed').toUpperCase();
-    const bookedByName = user?.name || booking.user?.name || 'SmartPark Driver';
+    const bookedByName = user?.name || booking.user?.name || 'Registered Driver';
 
     // Calculate duration in hours
     const start = new Date(booking.startTime);
@@ -77,14 +77,14 @@ export const downloadPdfTicket = async (booking, user = null) => {
 
     // Header Title
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(16);
+    doc.setFontSize(14);
     doc.setTextColor(30, 27, 75); // Dark indigo
-    doc.text('SmartPark — Parking Pass', 74, 18, { align: 'center' });
+    doc.text('Vehicle Parking Management System', 74, 18, { align: 'center' });
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(100, 116, 139); // Slate-500
-    doc.text('DIGITAL ENTRY RESERVATION & VERIFICATION TICKET', 74, 23, { align: 'center' });
+    doc.text('DIGITAL ENTRY PASS & VERIFICATION TICKET', 74, 23, { align: 'center' });
 
     // Large Centered QR Code
     const qrSize = 46;
@@ -188,7 +188,7 @@ export const downloadPdfTicket = async (booking, user = null) => {
     );
 
     // Save PDF
-    const fileName = `SmartPark-Ticket-${ticketCode}.pdf`;
+    const fileName = `VPMS-Ticket-${ticketCode}.pdf`;
     doc.save(fileName);
     toast.success('Ticket downloaded');
     return true;

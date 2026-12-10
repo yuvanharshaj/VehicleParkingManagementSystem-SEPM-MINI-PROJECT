@@ -56,7 +56,7 @@ const totalDurationMs = Date.now() - startTime;
 const sorted = results.sort((a, b) => a.id.localeCompare(b.id));
 
 console.log('\n=====================================================');
-console.log(` SmartPark Automated Test Suite: ${passed}/${passed + failed} PASSED (${totalDurationMs}ms)`);
+console.log(` VPMS Automated Test Suite: ${passed}/${passed + failed} PASSED (${totalDurationMs}ms)`);
 console.log('=====================================================');
 
 if (recordResults) {

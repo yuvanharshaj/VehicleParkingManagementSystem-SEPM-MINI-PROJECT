@@ -31,11 +31,11 @@ export default function BookingConfirm() {
   const { user } = useAuth();
 
   useEffect(() => {
-    document.title = 'Confirm Parking Booking — SmartPark';
+    document.title = 'Confirm Parking Booking — Vehicle Parking Management System';
   }, []);
 
   const bookingState = location.state;
-  const initialPlate = user?.vehicleNumber || 'KA01AB1234';
+  const initialPlate = formatVehicleNumber(user?.vehicleNumber || 'KA01AB1234');
   const [vehicleNumber, setVehicleNumber] = useState(initialPlate);
   const [vehicleError, setVehicleError] = useState('');
   const [vehicleTouched, setVehicleTouched] = useState(false);

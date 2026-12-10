@@ -6,12 +6,12 @@ const Booking = require('./models/Booking');
 
 // Generate unique ticket code
 const generateTicketCode = () => {
-  return 'SPK-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+  return 'VPMS-' + Math.random().toString(36).substring(2, 8).toUpperCase();
 };
 
 // Seed database with initial users, lots, slots, and sample bookings
 const seedData = async () => {
-  console.log('Seeding SmartPark database...');
+  console.log('Seeding Vehicle Parking Management System database...');
 
   // Clear existing collections
   await User.deleteMany({});
@@ -21,19 +21,19 @@ const seedData = async () => {
 
   // 1. Create Users
   const adminUser = await User.create({
-    name: 'SmartPark Admin',
-    email: 'admin@smartpark.com',
+    name: 'VPMS Administrator',
+    email: 'admin@vpms.in',
     password: 'Admin@123',
     role: 'admin',
-    vehicleNumber: 'KA-01-AD-1000'
+    vehicleNumber: 'KA01AD1000'
   });
 
   const demoUser = await User.create({
-    name: 'Demo User',
-    email: 'user@smartpark.com',
+    name: 'Demo Driver',
+    email: 'driver@vpms.in',
     password: 'User@123',
     role: 'user',
-    vehicleNumber: 'KA-04-MK-5566'
+    vehicleNumber: 'KA04MK5566'
   });
 
   const priyaUser = await User.create({
@@ -41,7 +41,7 @@ const seedData = async () => {
     email: 'priya@example.com',
     password: 'User@123',
     role: 'user',
-    vehicleNumber: 'KA-03-AB-1234'
+    vehicleNumber: 'KA03AB1234'
   });
 
   const rahulUser = await User.create({
@@ -49,7 +49,7 @@ const seedData = async () => {
     email: 'rahul@example.com',
     password: 'User@123',
     role: 'user',
-    vehicleNumber: 'KA-05-XY-9876'
+    vehicleNumber: 'KA05XY9876'
   });
 
   const users = [demoUser, priyaUser, rahulUser];
@@ -236,7 +236,7 @@ const seedData = async () => {
   await Booking.insertMany(sampleBookings);
 
   console.log(`Seeding complete:`);
-  console.log(`- 4 Users (Admin: admin@smartpark.com, Demo: user@smartpark.com)`);
+  console.log(`- 4 Users (Admin: admin@vpms.in, Demo: driver@vpms.in)`);
   console.log(`- ${createdLots.length} Parking lots in Bengaluru`);
   console.log(`- ${allSlots.length} Total parking slots`);
   console.log(`- ${sampleBookings.length} Bookings created`);
